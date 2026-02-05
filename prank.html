@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>System Check</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  overflow: hidden;
+}
+#terminal {
+  padding: 20px;
+  font-size: 18px;
+  white-space: pre-line;
+}
+.glitch {
+  color: red;
+  font-size: 22px;
+  animation: blink 0.2s infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<script>
+const text = [
+"جاري الاتصال بالجهاز...",
+"تم العثور على ملفات خاصة...",
+"جارٍ نسخ الصور...",
+"جارٍ رفع البيانات إلى السيرفر...",
+"تم الاختراق بنجاح ✅",
+"",
+"⚠️ لا تغلق الصفحة ⚠️"
+];
+
+let i = 0;
+function typeLine() {
+  if (i < text.length) {
+    document.getElementById("terminal").innerHTML += text[i] + "\n";
+    i++;
+    setTimeout(typeLine, 1000);
+  } else {
+    setTimeout(showPrank, 3000);
+  }
+}
+
+function showPrank() {
+  document.body.innerHTML = `
+  <div style="color:white;text-align:center;margin-top:100px;font-family:sans-serif;">
+    <h1>😂 تم المقلب!</h1>
+    <p>لا اختراق لا والو… ارتاح يا نجم</p>
+    <p>ابعث الرابط لصحابك و عاودها عليهم 😈</p>
+  </div>`;
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
